@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#78aee0">
+  <title>Calculus Master — Learn, Practice, Improve</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">∫</div>
+        <div><strong>Calculus Master</strong><small>Learn • Practice • Improve</small></div>
+      </div>
+      <div class="side-label">YOUR LEARNING SPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+      <button class="nav-item" data-view="practice"><span>∑</span> Practice room</button>
+      <button class="nav-item" data-view="progress"><span>▥</span> My progress</button>
+      <div class="side-label chapter-label">TEXTBOOK CHAPTERS</div>
+      <div id="chapterNav" class="chapter-nav"></div>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps. Big progress.</strong>
+        <p>One question at a time. Learn the method, then practise until it feels natural.</p>
+      </div>
+      <div class="side-footer">Personal study workspace<br><span>Works offline on this device</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Learning space</span><b>/</b><strong id="crumbCurrent">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="streak">✦ <b id="streakCount">0</b> questions solved</span>
+          <div class="avatar">R</div>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active-view">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow">YOUR PERSONAL CALCULUS COACH</span>
+            <h1>Build confidence.<br><em>One problem at a time.</em></h1>
+            <p>Explore your textbook topics, get a patient instructor, and practise with fresh questions whenever you want.</p>
+            <button class="primary-btn" id="startBtn">Start practising <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun"></div><div class="building b1"></div><div class="building b2"></div><div class="building b3"></div>
+            <div class="house h1"></div><div class="house h2"></div>
+            <div class="formula-card"><span>f′(x)</span><b>∫ f(x) dx</b><small>Understand the idea</small></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">YOUR CURRICULUM</span><h2>Choose a chapter</h2></div>
+          <span class="muted" id="chapterCount">7 chapters · 30+ topics</span>
+        </div>
+        <div class="chapter-grid" id="chapterCards"></div>
+
+        <div class="bottom-grid">
+          <div class="panel continue-panel">
+            <div class="panel-icon blue-icon">↗</div>
+            <div><span class="eyebrow">READY WHEN YOU ARE</span><h3>Continue learning</h3><p>Choose any topic and start with a guided example.</p></div>
+            <button class="round-arrow" id="continueBtn">→</button>
+          </div>
+          <div class="panel tip-panel">
+            <div class="panel-icon coral-icon">✦</div>
+            <div><span class="eyebrow">STUDY TIP</span><h3>Understand the steps</h3><p>Try the hint before revealing the answer. Explaining why a rule works makes it easier to remember.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="practiceView" class="view">
+        <div class="practice-heading">
+          <div><span class="eyebrow">PRACTICE ROOM</span><h1 id="practiceTitle">Graphs and Linear Models</h1><p id="practiceSubtitle">Choose a topic and work through one question at a time.</p></div>
+          <button class="soft-btn" id="backDashboard">← Dashboard</button>
+        </div>
+        <div class="practice-layout">
+          <aside class="topic-panel panel">
+            <div class="panel-top"><h3>Topics</h3><span class="topic-count" id="topicCount">0 topics</span></div>
+            <div id="topicList" class="topic-list"></div>
+            <div class="topic-help"><span>✦</span><div><b>Instructor tip</b><p>Select a topic to begin. Questions change when you press Next.</p></div></div>
+          </aside>
+          <div class="question-column">
+            <div class="question-meta">
+              <div><span class="eyebrow" id="questionChapter">CHAPTER 1</span><h2 id="topicHeading">Graphs and Linear Models</h2></div>
+              <div class="question-number" id="questionNumber">QUESTION 001</div>
+            </div>
+            <article class="question-card panel">
+              <div class="question-card-top"><span class="level-pill" id="difficulty">FOUNDATION</span><span class="question-tag">✦ Guided practice</span></div>
+              <div class="question-content">
+                <span class="question-label">YOUR QUESTION</span>
+                <div id="questionText" class="math-question">Find the slope of the line passing through (2, 3) and (6, 11).</div>
+              </div>
+              <div class="question-actions">
+                <button class="soft-btn" id="hintBtn">☼ Give me a hint</button>
+                <button class="primary-btn" id="answerBtn">Show answer <span>↗</span></button>
+              </div>
+              <div id="hintBox" class="explain-box hint-box hidden"><b>💡 Hint</b><p id="hintText"></p></div>
+              <div id="answerBox" class="explain-box answer-box hidden">
+                <div class="answer-title"><span>✓</span><div><b>Answer and instructor explanation</b><small>Follow each step carefully.</small></div></div>
+                <div id="answerText"></div>
+              </div>
+            </article>
+            <div class="next-row">
+              <div class="progress-dots"><i class="dot active"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>Keep going — every attempt counts.</span></div>
+              <button class="primary-btn next-btn" id="nextBtn">Next question <span>→</span></button>
+            </div>
+            <div class="mini-note">Questions are generated with changing values from the selected topic. Your practice counter is saved in this browser.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="progressView" class="view">
+        <div class="practice-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h1>My progress</h1><p>See how much practice you have completed on this device.</p></div></div>
+        <div class="stats-grid">
+          <div class="stat-card panel"><span>QUESTIONS OPENED</span><strong id="statOpened">0</strong><small>Keep exploring</small></div>
+          <div class="stat-card panel"><span>ANSWERS REVEALED</span><strong id="statAnswers">0</strong><small>Learn from each solution</small></div>
+          <div class="stat-card panel"><span>TOPICS PRACTISED</span><strong id="statTopics">0</strong><small>Build broad skills</small></div>
+        </div>
+        <div class="panel progress-panel"><h3>Practice activity</h3><p id="progressMessage">Your learning activity will appear here after you begin.</p><div id="topicProgress"></div><button class="soft-btn" id="resetProgress">Reset local progress</button></div>
+      </section>
+
+      <footer class="footer">CALCULUS MASTER <span>·</span> A personal learning project</footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
